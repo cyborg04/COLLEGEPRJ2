@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login — AcademiQ</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg:       #F7F5F2;
+  --surface:  #FFFFFF;
+  --border:   #E8E4DF;
+  --border2:  #D4CFC9;
+  --text:     #1A1714;
+  --text2:    #6B6560;
+  --text3:    #9E9994;
+  --accent:   #2D6A4F;
+  --accent2:  #1B4332;
+  --accent-l: #E8F4EE;
+  --red:      #C0392B;
+  --red-l:    #FDECEA;
+  --shadow:   0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.06);
+  --shadow2:  0 2px 8px rgba(0,0,0,0.08), 0 16px 48px rgba(0,0,0,0.08);
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+/* ── LEFT PANEL ── */
+.left-panel {
+  background: var(--accent2);
+  padding: 52px 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.left-panel::before {
+  content: '';
+  position: absolute;
+  top: -120px; right: -120px;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+}
+
+.left-panel::after {
+  content: '';
+  position: absolute;
+  bottom: -80px; left: -80px;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.03);
+}
+
+.left-top { position: relative; z-index: 1; }
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 64px;
+}
+
+.brand-icon {
+  width: 36px; height: 36px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+}
+
+.brand-name {
+  font-family: 'Instrument Serif', serif;
+  font-size: 20px;
+  color: #fff;
+  letter-spacing: -0.3px;
+}
+
+.left-headline {
+  font-family: 'Instrument Serif', serif;
+  font-size: 42px;
+  line-height: 1.2;
+  color: #fff;
+  letter-spacing: -0.5px;
+  margin-bottom: 20px;
+}
+
+.left-headline em {
+  font-style: italic;
+  opacity: 0.7;
+}
+
+.left-desc {
+  font-size: 15px;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.7;
+  font-weight: 300;
+  max-width: 340px;
+}
+
+.left-bottom {
+  position: relative;
+  z-index: 1;
+}
+
+.stats-row {
+  display: flex;
+  gap: 32px;
+}
+
+.stat {
+  border-top: 1px solid rgba(255,255,255,0.12);
+  padding-top: 16px;
+}
+
+.stat-val {
+  font-family: 'Instrument Serif', serif;
+  font-size: 28px;
+  color: #fff;
+  letter-spacing: -0.5px;
+  margin-bottom: 3px;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: rgba(255,255,255,0.4);
+  font-weight: 400;
+  letter-spacing: 0.3px;
+}
+
+.left-footer {
+  margin-top: 32px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.25);
+}
+
+/* ── RIGHT PANEL ── */
+.right-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 40px;
+}
+
+.login-box {
+  width: 100%;
+  max-width: 400px;
+  animation: slideUp 0.5s cubic-bezier(0.4,0,0.2,1) both;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.login-header {
+  margin-bottom: 32px;
+}
+
+.login-eyebrow {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.login-title {
+  font-family: 'Instrument Serif', serif;
+  font-size: 30px;
+  letter-spacing: -0.5px;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.login-sub {
+  font-size: 14px;
+  color: var(--text3);
+  font-weight: 300;
+}
+
+/* Flash */
+.flash {
+  padding: 11px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.flash-error   { background: var(--red-l); color: var(--red); border: 1px solid rgba(192,57,43,0.15); }
+.flash-success { background: var(--accent-l); color: var(--accent2); border: 1px solid rgba(45,106,79,0.15); }
+
+/* Role Selector */
+.role-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 10px;
+}
+
+.role-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  background: var(--border);
+  padding: 4px;
+  border-radius: 10px;
+  margin-bottom: 24px;
+}
+
+.role-tab {
+  padding: 9px 8px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  color: var(--text2);
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.role-tab:hover { color: var(--text); }
+
+.role-tab.active {
+  background: var(--surface);
+  color: var(--accent2);
+  font-weight: 600;
+  box-shadow: var(--shadow);
+}
+
+.role-icon { font-size: 16px; }
+
+/* Form */
+.form-group { margin-bottom: 16px; }
+
+.form-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text2);
+  margin-bottom: 7px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 11px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-family: 'Outfit', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+}
+
+.form-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(45,106,79,0.08);
+}
+
+.form-input::placeholder { color: var(--text3); }
+
+/* Password row */
+.password-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 7px;
+}
+
+.forgot-link {
+  font-size: 12px;
+  color: var(--accent);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.forgot-link:hover { text-decoration: underline; }
+
+/* Submit */
+.submit-btn {
+  width: 100%;
+  padding: 12px;
+  background: var(--accent2);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 8px;
+  letter-spacing: 0.2px;
+  position: relative;
+  overflow: hidden;
+}
+
+.submit-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0);
+  transition: background 0.2s;
+}
+
+.submit-btn:hover::after { background: rgba(255,255,255,0.06); }
+.submit-btn:active { transform: scale(0.995); }
+
+/* Divider */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+  font-size: 12px;
+  color: var(--text3);
+}
+
+.divider::before, .divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* Request access */
+.request-link {
+  display: block;
+  text-align: center;
+  padding: 11px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--text2);
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.request-link:hover {
+  border-color: var(--border2);
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* Footer */
+.login-footer-text {
+  text-align: center;
+  margin-top: 28px;
+  font-size: 11px;
+  color: var(--text3);
+  line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  body { grid-template-columns: 1fr; }
+  .left-panel { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── LEFT PANEL ── -->
+<div class="left-panel">
+  <div class="left-top">
+    <div class="brand">
+      <div class="brand-icon">🎓</div>
+      <div class="brand-name">AcademiQ</div>
+    </div>
+
+    <h1 class="left-headline">
+      Monitor.<br>
+      Predict.<br>
+      <em>Improve.</em>
+    </h1>
+
+    <p class="left-desc">
+      AI-powered academic performance monitoring for SAGE University, Bhopal. Real-time insights for students, faculty and administration.
+    </p>
+  </div>
+
+  <div class="left-bottom">
+    <div class="stats-row">
+      <div class="stat">
+        <div class="stat-val">2,847</div>
+        <div class="stat-label">Students</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">94%</div>
+        <div class="stat-label">Accuracy</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">5</div>
+        <div class="stat-label">Departments</div>
+      </div>
+    </div>
+    <div class="left-footer">
+      © 2026 SAGE University · AI Enablement Task Group
+    </div>
+  </div>
+</div>
+
+<!-- ── RIGHT PANEL ── -->
+<div class="right-panel">
+  <div class="login-box">
+
+    <div class="login-header">
+      <div class="login-eyebrow">SAGE University, Bhopal</div>
+      <h2 class="login-title">Welcome back</h2>
+      <p class="login-sub">Sign in to access your dashboard</p>
+    </div>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash flash-{{ category }}">
+            {{ '⚠' if category == 'error' else '✓' }}
+            {{ message }}
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('login') }}">
+
+      <!-- Role -->
+      <div class="role-label">Select Role</div>
+      <div class="role-tabs">
+        <button type="button" class="role-tab active"
+                data-role="admin" onclick="setRole(this)">
+          <span class="role-icon">🏛</span> Admin
+        </button>
+        <button type="button" class="role-tab"
+                data-role="faculty" onclick="setRole(this)">
+          <span class="role-icon">👨‍🏫</span> Faculty
+        </button>
+        <button type="button" class="role-tab"
+                data-role="student" onclick="setRole(this)">
+          <span class="role-icon">🎓</span> Student
+        </button>
+      </div>
+      <input type="hidden" name="role" id="roleInput" value="admin">
+
+      <!-- Username -->
+      <div class="form-group">
+        <label class="form-label">Username / Employee ID</label>
+        <input type="text" name="username"
+               class="form-input"
+               placeholder="e.g. admin123"
+               value="{{ request.form.username if request.form.username else '' }}"
+               autocomplete="username"
+               required>
+      </div>
+
+      <!-- Password -->
+      <div class="form-group">
+        <div class="password-row">
+          <label class="form-label" style="margin:0">Password</label>
+          <a href="#" class="forgot-link">Forgot password?</a>
+        </div>
+        <input type="password" name="password"
+               class="form-input"
+               placeholder="Enter your password"
+               autocomplete="current-password"
+               required>
+      </div>
+
+      <button type="submit" class="submit-btn">
+        Sign in to AcademiQ →
+      </button>
+
+    </form>
+
+    <div class="divider">or</div>
+
+    <a href="#" class="request-link">Request access</a>
+
+    <p class="login-footer-text">
+      By signing in you agree to SAGE University's<br>
+      data policies and terms of use.
+    </p>
+
+  </div>
+</div>
+
+<script>
+  function setRole(el) {
+    document.querySelectorAll('.role-tab')
+            .forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('roleInput').value = el.dataset.role;
+  }
+</script>
+
+</body>
+</html>
